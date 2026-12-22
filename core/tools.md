@@ -14,6 +14,7 @@
 | 找 / 造 skill | 找 → `find-skills`；写 → `skill-creator`。 |
 | 前端 / 测试 | 做 UI 先看 `frontend-design`；验网页用 `webapp-testing`（Playwright）。 |
 | 调试 / 质量 | 有 bug 先 `systematic-debugging`；改代码用 `test-driven-development`；收尾用 `verification-before-completion`。 |
+| MCP 服务 | 常用公开 MCP（playwright / context7 / github / exa / sequential-thinking …）与安装命令见 `core/mcp.md`。 |
 
 ## 本机备注（换设备可能不同，勿照抄）
 

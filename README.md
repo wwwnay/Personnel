@@ -42,6 +42,7 @@ Personnel/
 │   ├── boundaries.md          # 授权边界：最重要
 │   ├── communication.md       # 沟通方式
 │   ├── tools.md               # 常用工具与入口
+│   ├── mcp.md                 # 常用公开 MCP 服务与安装命令
 │   └── updating.md            # 回写协议：任务收尾怎么更新档案
 ├── prompts/
 │   ├── README.md              # prompts 索引
@@ -142,6 +143,7 @@ python3 bin/personnel.py log "一句话记录" --kind skill
 | 什么能做、什么必须确认 | `core/boundaries.md` |
 | 回复语言、格式、汇报方式 | `core/communication.md` |
 | 常用工具和路径 | `core/tools.md` |
+| 常用 MCP 服务 | `core/mcp.md` |
 | 新增 / 删除 skill | `skills/<name>/SKILL.md` + `skills/manifest.json` |
 | 新增提示词 | `prompts/<slug>.md` + `prompts/README.md` |
 | 档案更新规则 | `core/updating.md` |

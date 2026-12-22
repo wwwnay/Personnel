@@ -15,6 +15,7 @@
 - `core/communication.md` —— 沟通方式
 - `core/profile.md` —— 背景与环境
 - `core/tools.md` —— 常用工具入口
+- `core/mcp.md` —— 常用公开 MCP 服务与安装命令
 - `core/updating.md` —— 任务收尾时如何把新东西写回档案
 - `skills/manifest.json` —— 常用 skill 索引；命中时读 `skills/<name>/SKILL.md`
 

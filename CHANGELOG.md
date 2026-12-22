@@ -18,3 +18,7 @@
 ## 2026-12-22 14:23 · skill · Claude Code
 
 - 新增 skill `requirement-to-testpoints` — 从需求文档（PRD/设计文档/用户故事）提取结构化测试要点、测试用例、测试清单或测试覆盖分析时
+
+## 2026-12-22 15:32 · doc · Claude Code
+
+- 新增 core/mcp.md：常用公开 MCP 服务清单与安装命令（playwright / context7 / github / exa / sequential-thinking / filesystem / memory …）；AGENTS.md、core/tools.md、README 已引用
