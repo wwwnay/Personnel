@@ -1,5 +1,8 @@
 # 开场提示词（新 agent / 新设备）
 
+> **最省事：只把仓库 URL 发给 agent** —— <https://github.com/wwwnay/Personnel>。
+> 它会读 `BOOTSTRAP.md`，自动克隆、安装、读档案。
+
 ## 最短版（一行）
 
 > 先读 `~/Personnel/AGENTS.md`，之后按我的个人档案工作。
@@ -21,4 +24,3 @@
 3. 开新会话，粘贴上面最短版，确认它能读到。
 
 > 全局安装后，DSH / Claude Code / Codex 不需要每次粘贴。
-

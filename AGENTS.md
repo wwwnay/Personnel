@@ -3,6 +3,9 @@
 这是 wwwnay 的个人 AI 档案。任何 coding agent（DeepSeek Harness、Claude Code、Codex、Cursor…）
 读到本文件，就按这里的长期偏好工作。它与当前对话的直接指令冲突时，以直接指令和系统规则为准。
 
+> 如果用户只给了 https://github.com/wwwnay/Personnel 而你还没有本地副本：
+> 先按仓库根的 [BOOTSTRAP.md](BOOTSTRAP.md) 完成克隆与安装，再回到本文件。
+
 ## 开始工作前
 
 按需读取（都在本仓库，默认在 `~/Personnel`）：

@@ -10,3 +10,7 @@
 ## 2026-12-22 09:55 · maintenance · DSH
 
 - v0.2：加入回写协议 core/updating.md 和 bin/personnel.py（check / log / add-skill / add-prompt）；AGENTS.md、personnel-profile skill、handoff 提示词已要求任务收尾自动更新
+
+## 2026-12-22 10:01 · maintenance · DSH
+
+- v0.3：新增 BOOTSTRAP.md 与 bin/bootstrap.sh；只把 GitHub URL 发给 agent 即可自动克隆/更新、安装并读取全部档案。

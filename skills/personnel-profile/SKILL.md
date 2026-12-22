@@ -12,6 +12,8 @@ source of truth; do not treat a summary of this skill as a substitute for readin
 
 1. Read `~/Personnel/AGENTS.md` (the user-global entry installed by `bin/install.sh`).
    If that path is missing, look for the Personnel repo the user named; do not guess.
+   If the user only gave the GitHub URL and `~/Personnel` is missing, read and follow
+   `https://github.com/wwwnay/Personnel/blob/main/BOOTSTRAP.md` first.
 2. For any non-trivial task, read:
    - `~/Personnel/core/boundaries.md` — what is allowed without asking
    - `~/Personnel/core/working-style.md` — how the user wants work done
