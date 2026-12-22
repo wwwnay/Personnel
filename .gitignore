@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# 不要把这个仓库变成密钥仓库
+.env
+.env.*
+*.pem
+*.key
+

@@ -1,0 +1,24 @@
+# 开场提示词（新 agent / 新设备）
+
+## 最短版（一行）
+
+> 先读 `~/Personnel/AGENTS.md`，之后按我的个人档案工作。
+
+## 完整版（推荐复制到新会话）
+
+> 你是我的 coding agent。开始前请先读取我的个人 AI 档案：
+> `~/Personnel/AGENTS.md`
+> 再按它的指引读 `core/working-style.md`、`core/boundaries.md`、`core/communication.md`
+> 和 `skills/manifest.json`。
+> 之后所有工作都按这份档案的偏好与边界进行；与本会话直接指令冲突时，以直接指令为准。
+> 如果 `~/Personnel` 不存在，先告诉我，不要猜路径。
+
+## 新设备顺序
+
+1. `git clone git@github.com:wwwnay/Personnel.git ~/Personnel`
+2. `bash ~/Personnel/bin/install.sh --check` 看会改什么，再执行
+   `bash ~/Personnel/bin/install.sh`
+3. 开新会话，粘贴上面最短版，确认它能读到。
+
+> 全局安装后，DSH / Claude Code / Codex 不需要每次粘贴。
+
