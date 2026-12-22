@@ -171,6 +171,13 @@
       "group": "meta",
       "useWhen": "Meta-skill: how to discover and apply the engineering skill set.",
       "source": "obra/superpowers"
+    },
+    {
+      "name": "requirement-to-testpoints",
+      "path": "skills/requirement-to-testpoints/SKILL.md",
+      "group": "quality",
+      "useWhen": "从需求文档（PRD/设计文档/用户故事）提取结构化测试要点、测试用例、测试清单或测试覆盖分析时",
+      "source": "skillhub (user_827d1ddb/requirement-to-testpoints)"
     }
   ],
   "platform": [

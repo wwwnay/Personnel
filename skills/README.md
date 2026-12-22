@@ -33,6 +33,7 @@
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | find-skills |
 | [Tencent/AgentlyMail](https://github.com/Tencent/AgentlyMail) | agently-mail |
 | [obra/superpowers](https://github.com/obra/superpowers) | systematic-debugging, test-driven-development, writing-plans, executing-plans, verification-before-completion, requesting-code-review, receiving-code-review, brainstorming, using-git-worktrees, finishing-a-development-branch, dispatching-parallel-agents, using-superpowers |
+| skillhub (`user_827d1ddb/requirement-to-testpoints`) | requirement-to-testpoints |
 | local | personnel-profile（让 agent 发现并加载本档案的入口 skill） |
 
 许可证文件在对应 skill 目录内。上游更新不自动同步；需要更新时手动覆盖目录并在 commit 里说明。

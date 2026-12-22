@@ -14,3 +14,7 @@
 ## 2026-12-22 10:01 · maintenance · DSH
 
 - v0.3：新增 BOOTSTRAP.md 与 bin/bootstrap.sh；只把 GitHub URL 发给 agent 即可自动克隆/更新、安装并读取全部档案。
+
+## 2026-12-22 14:23 · skill · Claude Code
+
+- 新增 skill `requirement-to-testpoints` — 从需求文档（PRD/设计文档/用户故事）提取结构化测试要点、测试用例、测试清单或测试覆盖分析时
