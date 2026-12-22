@@ -42,6 +42,9 @@ fi
      @~/Personnel/AGENTS.md
      <!-- personnel:end -->
      ```
+
+     > `@` 导入路径写成 `~/Personnel/AGENTS.md`（或正斜杠绝对路径）。
+     > **Windows 反斜杠路径（`C:\Users\...`）不会被展开，导入会静默失败**——实测过。
 2. **DSH 全局入口** `~/.dsh/AGENTS.md`：不存在 → 符号链接到 `~/Personnel/AGENTS.md`。
 3. **Codex 全局入口**：`~/.codex/AGENTS.override.md` 存在就用它，否则 `~/.codex/AGENTS.md`；
    文件不存在 → 符号链接到 `~/Personnel/AGENTS.md`。
@@ -52,7 +55,9 @@ fi
 ### 3. 验证
 
 - 三个全局入口（`~/.claude/CLAUDE.md`、`~/.dsh/AGENTS.md`、`~/.codex/AGENTS.md`）
-  都能读到 `~/Personnel/AGENTS.md`；
+  都能读到 `~/Personnel/AGENTS.md`；Claude Code 要真正确认，新开一个会话问它
+  「档案里的授权边界文件是哪个」——能答出 `core/boundaries.md` 才算加载成功
+  （`claude -p "…"` 也能测；不要只看文件在不在）；
 - `~/.agents/skills/` 和 `~/.claude/skills/` 里每个仓库 skill 都有链接；
 - 然后读 `~/Personnel/AGENTS.md`，接着至少读：
   - `core/boundaries.md`（最重要：什么不用问、什么先确认）
