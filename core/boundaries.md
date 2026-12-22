@@ -26,6 +26,10 @@
 - 全局安装 CLI、修改 PATH、启动常驻服务或定时任务。
 - 上传我的文件 / 私人信息到外部服务。
 - 处理凭证：读取、填写、复制、写进配置文件（能避免就避免，绝不打印）。
+- git 推送 token：我在**每次对话里给一次**、用完即弃——不写进 remote URL、`.git/config`、
+  credential helper / 系统凭据管理器或仓库文件。当次用带 token 的 URL 直接 push
+  （`git push https://<token>@github.com/wwwnay/Personnel.git main`），推完确认
+  `git remote -v` 仍是不带 token 的 URL；下次要 push 时就向我要新的 token。
 
 ## C · 永远不做
 

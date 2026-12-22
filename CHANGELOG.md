@@ -30,3 +30,7 @@
 ## 2026-12-22 16:16 · fix · Claude Code
 
 - 修复 `~/.claude/CLAUDE.md` 托管块的 `@` 导入路径：Windows 反斜杠路径（`C:\Users\...`）不会被展开、档案静默不加载，改为 `@~/Personnel/AGENTS.md`；`BOOTSTRAP.md` 补充该坑与验证方法（新会话问「授权边界文件是哪个」）。
+
+## 2026-12-22 16:30 · boundary · Claude Code
+
+- core/boundaries.md 记录凭据约定：git push token 由用户在每次对话里临时给、用完即弃，不写进 remote URL / .git/config / credential helper / 仓库文件。
