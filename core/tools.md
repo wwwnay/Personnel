@@ -28,5 +28,8 @@
 bash ~/Personnel/bin/install.sh --check      # 只检查
 bash ~/Personnel/bin/install.sh              # 安装 / 修复链接
 bash ~/Personnel/bin/install.sh --uninstall  # 撤销
+
+python3 ~/Personnel/bin/personnel.py check   # manifest / skill / prompt 索引一致吗
 ```
 
+新增内容用 `add-skill` / `add-prompt`，并在收尾时 `log`；完整协议见 `core/updating.md`。

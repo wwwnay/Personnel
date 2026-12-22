@@ -2,7 +2,7 @@
 
 > 新设备、新 agent 的第一站：克隆一次，就获得同一套工作习惯、授权边界、沟通方式和常用 skill。
 
-**版本**：v0.1（2026-12-22 初稿，从本机现有配置与使用记录整理）
+**版本**：v0.2（2026-12-22：加入档案回写协议与维护 CLI）
 **入口**：[AGENTS.md](AGENTS.md) · Claude Code 读 [CLAUDE.md](CLAUDE.md)（同一份内容）
 
 ## 它解决什么
@@ -29,13 +29,16 @@ Personnel/
 ├── AGENTS.md                  # 通用入口：任何 agent 先读这个
 ├── CLAUDE.md -> AGENTS.md     # Claude Code 的入口（同一份内容）
 ├── README.md
+├── CHANGELOG.md               # 档案的长期变更记录
 ├── core/
 │   ├── profile.md             # 背景与环境
 │   ├── working-style.md       # 工作习惯（标注证据级别）
 │   ├── boundaries.md          # 授权边界：最重要
 │   ├── communication.md       # 沟通方式
-│   └── tools.md               # 常用工具与入口
+│   ├── tools.md               # 常用工具与入口
+│   └── updating.md            # 回写协议：任务收尾怎么更新档案
 ├── prompts/
+│   ├── README.md              # prompts 索引
 │   ├── bootstrap.md           # 新 agent 开场提示词
 │   ├── boundaries.md          # 关键边界提示词（可直接粘贴）
 │   └── handoff.md             # 会话收尾回写档案
@@ -46,7 +49,8 @@ Personnel/
 │   └── README.md
 └── bin/
     ├── install.sh
-    └── install.py
+    ├── install.py
+    └── personnel.py           # 维护 CLI：check / log / add-skill / add-prompt
 ```
 
 ## 30 秒接入
@@ -85,6 +89,30 @@ bash bin/install.sh           # 写入全局入口 + 链接 skills
 需要让某个会话特别守边界时，贴 [prompts/boundaries.md](prompts/boundaries.md)。
 会话结束想让它把新习惯写回来时，贴 [prompts/handoff.md](prompts/handoff.md)。
 
+## 让它随使用更新
+
+**读这份档案、并实际用它工作的 agent，在任务收尾要负责回写。** 规则在
+[core/updating.md](core/updating.md)：每次任务结束做一遍 30 秒检查——用了 manifest 里
+没有的新 skill？出现了可复用的新提示词？知道了更准的边界、习惯或工具入口？有就当场写回来；
+没有就什么都不写。
+
+写回用 [bin/personnel.py](bin/personnel.py)：
+
+```bash
+python3 bin/personnel.py check
+python3 bin/personnel.py add-skill <name> --use-when "什么时候用"
+python3 bin/personnel.py add-prompt review-checklist --title "评审清单" --use-when "评审 PR 时" --body "正文"
+python3 bin/personnel.py log "一句话记录" --kind skill
+```
+
+- `add-skill` 复制 skill 目录、更新 manifest、调用安装脚本建立本机链接，并写入 CHANGELOG。
+- `add-prompt` 生成 `prompts/<slug>.md`，并登记到 [prompts/README.md](prompts/README.md)。
+- 有稳定改动 → 本地 `git commit -m "profile: ..."`；**不要自行 push**。
+
+这条要求同时写在 [AGENTS.md](AGENTS.md)、[skills/personnel-profile/SKILL.md](skills/personnel-profile/SKILL.md)
+和 [prompts/handoff.md](prompts/handoff.md) 里：无论 agent 是通过全局入口加载、
+通过 skill 自动发现，还是收到手动的 handoff 提示词，都会被要求更新。
+
 ### 我想改什么，改哪里
 
 | 想改的 | 文件 |
@@ -94,9 +122,13 @@ bash bin/install.sh           # 写入全局入口 + 链接 skills
 | 回复语言、格式、汇报方式 | `core/communication.md` |
 | 常用工具和路径 | `core/tools.md` |
 | 新增 / 删除 skill | `skills/<name>/SKILL.md` + `skills/manifest.json` |
+| 新增提示词 | `prompts/<slug>.md` + `prompts/README.md` |
+| 档案更新规则 | `core/updating.md` |
+| 档案改了什么 | `CHANGELOG.md` |
 | 一个新设备怎么装 | 本 README 的「30 秒接入」 |
 
-改完运行 `bash bin/install.sh --check`，确认全局入口仍指向本仓库；再决定是否提交。
+改完运行 `bash bin/install.sh --check` 和 `python3 bin/personnel.py check`；
+有稳定增量就按 [core/updating.md](core/updating.md) 本地提交（不 push）。
 
 ## 证据级别
 
@@ -106,7 +138,7 @@ bash bin/install.sh           # 写入全局入口 + 链接 skills
 - **[观察]**：从本机历史 / 配置里看到的情况，只能说明“现在是这样”。
 - **[默认]**：本档案给出的建议默认值，还没有经你确认。
 
-这份 v0.1 是初稿：请直接把不对的改成对的。**档案是给你用的，不是给 AI 看的教条。**
+这份档案从本机状态整理而来：请直接把不对的改成对的。**档案是给你用的，不是给 AI 看的教条。**
 
 ## 设计约定
 
@@ -116,8 +148,9 @@ bash bin/install.sh           # 写入全局入口 + 链接 skills
 4. **能力跟着档案走**：skill 是普通文件夹，随仓库复制，并链接进各 agent 的标准目录。
 5. **可回滚**：托管块、符号链接、备份目录；不覆盖已有 skill。
 6. **不锁定 agent**：只用通用的 AGENTS.md / SKILL.md 约定，Claude、Codex、DSH 都能读。
+7. **会自我更新**：「回写」写进 AGENTS.md 的必做收尾；`bin/personnel.py` 让记录新 skill / 提示词 / 变化只需一条命令。
 
-## 待确认（v0.1）
+## 待确认
 
 - 这份档案目前主要来自本机状态推断；`core/working-style.md` 的「默认」部分请过一遍。
 - 你实际最常用的 skill 清单是哪些？现在是按“通用、跨项目”选的，不代表真实用量。

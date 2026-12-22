@@ -12,10 +12,16 @@
 
 如果有：
 
-1. 直接改 `~/Personnel/core/*.md` 或 `skills/` 的对应文件；
-2. 在 `core/working-style.md` 里标注 [确认] / [观察]；
-3. 不写密钥、token、私人会话原文，也不写一次性任务细节；
-4. 最后用 3 行以内给出「改了什么 / 为什么」。
+1. 按 `~/Personnel/core/updating.md` 回写：
+   - 新 skill → `python3 bin/personnel.py add-skill <name> --use-when "..."`
+   - 新提示词 → `python3 bin/personnel.py add-prompt <slug> --title "..." --use-when "..."`
+   - 其他 → 直接改 `~/Personnel/core/*.md` 或 `prompts/`；
+2. 新事实标注 [确认] / [观察] 和日期；
+3. `bash bin/install.sh --check` 和 `python3 bin/personnel.py check`；
+4. `python3 bin/personnel.py log "..."`，然后本地
+   `git commit -m "profile: ..."`，不要 push；
+5. 不写密钥、token、私人会话原文，也不写一次性任务细节；
+6. 最后用 3 行以内给出「改了什么 / 为什么」。
 
 如果没有，就不要改任何文件，直接说「没有需要回写的稳定信息」。
 
@@ -24,6 +30,5 @@
 ## 日常维护（自己做）
 
 - 每 1-2 个月看一遍：还有效吗？有没有互相矛盾？
-- 只改本仓库；改完 `bash bin/install.sh --check`。
+- 只改本仓库；改完 `bash bin/install.sh --check` 和 `python3 bin/personnel.py check`。
 - 提交前先 `git diff`，确认没有带进秘密或只属于某台机器的路径。
-

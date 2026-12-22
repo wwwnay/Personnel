@@ -1,0 +1,12 @@
+# Changelog
+
+> 只记对档案的长期变更，不记一次性任务。
+> 命令行：`python3 bin/personnel.py log "一句话" --kind skill`。
+
+## 2026-12-22
+
+- 初始化 v0.1：通用入口、core 边界 / 习惯 / 沟通 / 工具、prompts、24 个精选 skill、安装脚本并接入本机。
+
+## 2026-12-22 09:55 · maintenance · DSH
+
+- v0.2：加入回写协议 core/updating.md 和 bin/personnel.py（check / log / add-skill / add-prompt）；AGENTS.md、personnel-profile skill、handoff 提示词已要求任务收尾自动更新

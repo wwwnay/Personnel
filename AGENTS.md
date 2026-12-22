@@ -12,6 +12,7 @@
 - `core/communication.md` —— 沟通方式
 - `core/profile.md` —— 背景与环境
 - `core/tools.md` —— 常用工具入口
+- `core/updating.md` —— 任务收尾时如何把新东西写回档案
 - `skills/manifest.json` —— 常用 skill 索引；命中时读 `skills/<name>/SKILL.md`
 
 ## 默认怎么工作
@@ -59,10 +60,18 @@
 飞书 / Lark 操作：优先加载 DSH 自带的 `feishu` skill，并使用运行时给出的 lark-cli 绝对路径。
 DSH 自身的配置、插件、preset 问题：先加载 `dsh-doc` skill。
 
-## 维护本档案
+## 让档案随使用更新（必做）
 
-- 只写稳定、跨会话复用的偏好；不写一次性任务细节、密钥或私人会话原文。
-- 观察到的新事实标日期与来源；推断与确认分开。发现更准的事实就直接改。
-- 更新后在本仓库 `git diff` 确认，再让我决定是否提交。
+你是这份档案的维护者之一。**每次任务收尾都按 `core/updating.md` 做 30 秒检查，
+不用等我提醒：**
+
+- 这次用了 `skills/manifest.json` 里没有的新 skill → 加进 `skills/` + manifest；
+  最省事：`python3 bin/personnel.py add-skill <name> --use-when "..."`
+- 出现了可复用的新提示词 / 模板 → `python3 bin/personnel.py add-prompt <slug> ...`
+- 知道了更准的长期偏好 / 边界 / 工具入口，或发现旧内容过时 → 直接改 `core/*.md`，
+  标 `[确认]` / `[观察]` 和日期。
+- 有改动就：`bash bin/install.sh --check`、`python3 bin/personnel.py check`、
+  `python3 bin/personnel.py log "..."`，然后本地 `git commit -m "profile: ..."`。
+  **不要 push**（push 需要我确认）。
+- 没有稳定增量就什么都不写。不写密钥、私人会话原文、一次性细节。
 - 当前目录若有更具体的 `AGENTS.md` / `CLAUDE.md`，优先按更具体的执行。
-

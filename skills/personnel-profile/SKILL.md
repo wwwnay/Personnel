@@ -18,6 +18,7 @@ source of truth; do not treat a summary of this skill as a substitute for readin
    - `~/Personnel/core/communication.md` — how to reply
 3. Read `~/Personnel/skills/manifest.json` when choosing a skill for the task.
    If a listed skill applies, load its `SKILL.md` before acting.
+4. At the end of a task, apply `~/Personnel/core/updating.md` (see "Update the dossier").
 
 ## Apply
 
@@ -27,6 +28,19 @@ source of truth; do not treat a summary of this skill as a substitute for readin
 - If the task needs an action listed as "confirm first" in `boundaries.md`, stop and
   ask with the options and your recommendation. If this session disables approval
   prompts, do only the safe part and hand over the commands to confirm manually.
-- If you learn a stable new preference or boundary, offer to write it back to the
-  dossier (see `prompts/handoff.md`); never store secrets or session transcripts.
+- If you learn a stable new preference or boundary, write it back to the dossier
+  right away (see `core/updating.md`); never store secrets or session transcripts.
 
+## Update the dossier (do this without being reminded)
+
+After finishing a task, run the 30-second check in `~/Personnel/core/updating.md`:
+
+- a skill was used that is missing from `skills/manifest.json` →
+  `python3 bin/personnel.py add-skill <name> --use-when "..."`
+- a reusable prompt or workflow emerged → `python3 bin/personnel.py add-prompt ...`
+- a stable new preference / boundary / tool fact surfaced → edit `core/*.md`, dated
+- if you changed anything: `bash bin/install.sh --check`,
+  `python3 bin/personnel.py check`, `python3 bin/personnel.py log "..."`,
+  then local `git commit -m "profile: ..."`. Never push.
+
+If nothing new and stable came up, write nothing. Do not invent updates.

@@ -6,6 +6,9 @@
 ## 你的画像（观察）
 
 - **[已确认]** 用简体中文交流。
+- **[已确认]** 2026-12-22：读过并使用这份档案的 agent 要及时回写——新用到的 skill、
+  新提示词、新的稳定偏好与边界，在任务收尾更新档案（不提醒也要做）；规则见
+  `core/updating.md`。
 - **[观察]** 常用三个 agent：DeepSeek Harness（DSH，桌面版）、Claude Code、Codex CLI；
   也用过 Ruflo / claude-flow 做多 agent 协作。
 - **[观察]** 关注方向：UI 自动化测试 agent、DSH 插件与评测、Web 前端、飞书对话整理、
@@ -50,4 +53,3 @@
 ---
 
 更新：只改这里就够了。`bash bin/install.sh --check` 可以确认全局入口还指向本仓库。
-

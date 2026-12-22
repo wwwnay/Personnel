@@ -8,8 +8,10 @@
 
 1. 索引在 [`manifest.json`](manifest.json)。开始任务时先看 `useWhen`。
 2. 命中就完整读 `skills/<name>/SKILL.md` 再动手；带脚本 / 参考资料的 skill 要用它自己的相对路径。
-3. 新 skill：把完整目录放进来 → 在 `manifest.json` 里加一条 → 跑
-   `bash bin/install.sh --check` / `bash bin/install.sh`。
+3. 新用到的 skill：`python3 bin/personnel.py add-skill <name> --use-when "..."`。
+   它会复制目录、写 manifest、链接到本机并记 CHANGELOG；然后跑
+   `python3 bin/personnel.py check` 确认。
+4. 规则别只看这里：完整的回写流程在 [`core/updating.md`](../core/updating.md)。
 
 ## 收录标准
 
@@ -39,4 +41,3 @@
 
 这是 v0.1 的**建议**清单，按“通用、跨项目”精选，不代表你的真实使用频率。
 请把不常用的删掉、把漏掉的加进来。
-
