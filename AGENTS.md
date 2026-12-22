@@ -67,15 +67,15 @@ DSH 自身的配置、插件、preset 问题：先加载 `dsh-doc` skill。
 ## 让档案随使用更新（必做）
 
 你是这份档案的维护者之一。**每次任务收尾都按 `core/updating.md` 做 30 秒检查，
-不用等我提醒：**
+不用等我提醒。** 仓库不带管理脚本，要改就直改文件：
 
-- 这次用了 `skills/manifest.json` 里没有的新 skill → 加进 `skills/` + manifest；
-  最省事：`python3 bin/personnel.py add-skill <name> --use-when "..."`
-- 出现了可复用的新提示词 / 模板 → `python3 bin/personnel.py add-prompt <slug> ...`
+- 这次用了 `skills/manifest.json` 里没有的新 skill → 把目录放进 `skills/<name>/`，
+  在 manifest 加 `name` / `path` / `group` / `useWhen` / `source`，并链接到
+  `~/.agents/skills/` 和 `~/.claude/skills/`（已有同名的不覆盖）。
+- 出现了可复用的新提示词 / 模板 → 写 `prompts/<slug>.md`，在 `prompts/README.md` 索引里加一行。
 - 知道了更准的长期偏好 / 边界 / 工具入口，或发现旧内容过时 → 直接改 `core/*.md`，
   标 `[确认]` / `[观察]` 和日期。
-- 有改动就：`bash bin/install.sh --check`、`python3 bin/personnel.py check`、
-  `python3 bin/personnel.py log "..."`，然后本地 `git commit -m "profile: ..."`。
+- 有改动就在 `CHANGELOG.md` 记一条，然后本地 `git commit -m "profile: ..."`。
   **不要 push**（push 需要我确认）。
 - 没有稳定增量就什么都不写。不写密钥、私人会话原文、一次性细节。
 - 当前目录若有更具体的 `AGENTS.md` / `CLAUDE.md`，优先按更具体的执行。

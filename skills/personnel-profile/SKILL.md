@@ -10,7 +10,7 @@ source of truth; do not treat a summary of this skill as a substitute for readin
 
 ## Load
 
-1. Read `~/Personnel/AGENTS.md` (the user-global entry installed by `bin/install.sh`).
+1. Read `~/Personnel/AGENTS.md` (the user-global entry wired in per `BOOTSTRAP.md`).
    If that path is missing, look for the Personnel repo the user named; do not guess.
    If the user only gave the GitHub URL and `~/Personnel` is missing, read and follow
    `https://github.com/wwwnay/Personnel/blob/main/BOOTSTRAP.md` first.
@@ -37,12 +37,14 @@ source of truth; do not treat a summary of this skill as a substitute for readin
 
 After finishing a task, run the 30-second check in `~/Personnel/core/updating.md`:
 
-- a skill was used that is missing from `skills/manifest.json` →
-  `python3 bin/personnel.py add-skill <name> --use-when "..."`
-- a reusable prompt or workflow emerged → `python3 bin/personnel.py add-prompt ...`
+- a skill was used that is missing from `skills/manifest.json` → copy it into
+  `skills/<name>/`, add its entry to `skills/manifest.json`, and link it into
+  `~/.agents/skills/` and `~/.claude/skills/`
+- a reusable prompt or workflow emerged → add `prompts/<slug>.md` and index it in
+  `prompts/README.md`
 - a stable new preference / boundary / tool fact surfaced → edit `core/*.md`, dated
-- if you changed anything: `bash bin/install.sh --check`,
-  `python3 bin/personnel.py check`, `python3 bin/personnel.py log "..."`,
-  then local `git commit -m "profile: ..."`. Never push.
+- if you changed anything: keep `skills/manifest.json`, `skills/` dirs and the prompt
+  index consistent, add a line to `CHANGELOG.md`, then local
+  `git commit -m "profile: ..."`. Never push.
 
 If nothing new and stable came up, write nothing. Do not invent updates.

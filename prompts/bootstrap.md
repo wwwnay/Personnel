@@ -18,9 +18,10 @@
 
 ## 新设备顺序
 
-1. `git clone git@github.com:wwwnay/Personnel.git ~/Personnel`
-2. `bash ~/Personnel/bin/install.sh --check` 看会改什么，再执行
-   `bash ~/Personnel/bin/install.sh`
+1. 把仓库 URL 发给 agent —— 它会按 `BOOTSTRAP.md` 克隆到 `~/Personnel` 并自己完成接入
+   （建符号链接、写全局入口）。
+2. 或者自己在 shell 里 `git clone https://github.com/wwwnay/Personnel.git ~/Personnel`，
+   再把上面的完整版提示词发给 agent。
 3. 开新会话，粘贴上面最短版，确认它能读到。
 
 > 全局安装后，DSH / Claude Code / Codex 不需要每次粘贴。

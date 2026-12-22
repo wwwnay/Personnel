@@ -2,7 +2,7 @@
   "version": 1,
   "updatedAt": "2026-12-22",
   "entry": "AGENTS.md",
-  "usage": "If a skill matches the task, read its SKILL.md before acting. Skills are instructions, not optional reading. Paths are relative to the Personnel repo root. After using a skill that is missing from this manifest, add it via python3 bin/personnel.py add-skill (see core/updating.md).",
+  "usage": "If a skill matches the task, read its SKILL.md before acting. Skills are instructions, not optional reading. Paths are relative to the Personnel repo root. After using a skill that is missing from this manifest, add it to skills/ and this manifest (see core/updating.md).",
   "vendored": [
     {
       "name": "personnel-profile",

@@ -1,16 +1,15 @@
 # skills
 
 本目录是**可移植的精选 skill**：每个 skill 是一个普通文件夹（`<name>/SKILL.md` 加可选资源），
-克隆到新机器就能用。`bin/install.sh` 会为缺失的 skill 在 `~/.agents/skills` 和
-`~/.claude/skills` 建符号链接。
+克隆到新机器就能用。接入时 agent 会给每个 skill 在 `~/.agents/skills` 和
+`~/.claude/skills` 建符号链接（做法见 `BOOTSTRAP.md`）。
 
 ## 怎么用
 
 1. 索引在 [`manifest.json`](manifest.json)。开始任务时先看 `useWhen`。
 2. 命中就完整读 `skills/<name>/SKILL.md` 再动手；带脚本 / 参考资料的 skill 要用它自己的相对路径。
-3. 新用到的 skill：`python3 bin/personnel.py add-skill <name> --use-when "..."`。
-   它会复制目录、写 manifest、链接到本机并记 CHANGELOG；然后跑
-   `python3 bin/personnel.py check` 确认。
+3. 新用到的 skill：把目录复制进 `skills/<name>/`，在 [`manifest.json`](manifest.json) 里加一条，
+   并链接到 `~/.agents/skills/<name>`、`~/.claude/skills/<name>`。
 4. 规则别只看这里：完整的回写流程在 [`core/updating.md`](../core/updating.md)。
 
 ## 收录标准

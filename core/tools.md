@@ -25,12 +25,12 @@
 
 ## 安装 / 检查
 
-```bash
-bash ~/Personnel/bin/install.sh --check      # 只检查
-bash ~/Personnel/bin/install.sh              # 安装 / 修复链接
-bash ~/Personnel/bin/install.sh --uninstall  # 撤销
+仓库不带脚本：接入由 agent 按 `BOOTSTRAP.md` 做（克隆 / 更新到 `~/Personnel`、建符号链接、
+写全局入口）。日常检查：
 
-python3 ~/Personnel/bin/personnel.py check   # manifest / skill / prompt 索引一致吗
-```
+- 全局入口：`~/.claude/CLAUDE.md`、`~/.dsh/AGENTS.md`、`~/.codex/AGENTS.md` 是否指向
+  `~/Personnel/AGENTS.md`（或含 `<!-- personnel:start -->` 托管块）；
+- `~/.agents/skills/`、`~/.claude/skills/` 里本仓库 skill 的链接是否齐；
+- `skills/manifest.json` 与 `skills/` 目录一一对应、`prompts/` 文件都在 `prompts/README.md` 里。
 
-新增内容用 `add-skill` / `add-prompt`，并在收尾时 `log`；完整协议见 `core/updating.md`。
+新增 / 修改内容直接改文件；完整协议见 `core/updating.md`。

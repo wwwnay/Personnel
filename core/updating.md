@@ -8,25 +8,25 @@
 ## 30 秒检查
 
 1. **这次是否用到了 `skills/manifest.json` 里没有的 skill？**
-   - 内容可移植、跨项目有用 → 加入 `skills/` 和 manifest。
-   - 最省事：`python3 bin/personnel.py add-skill <name> --source <出处> --use-when "<何时用>"`
+   - 内容可移植、跨项目有用 → 复制到 `skills/<name>/`，在 `skills/manifest.json` 的
+     `vendored` 里加一条（`name` 用 SKILL.md frontmatter 的 `name`，`path` 是
+     `skills/<name>/SKILL.md`，加 `group` / `useWhen` / `source`），并把它链接到
+     `~/.agents/skills/<name>` 和 `~/.claude/skills/<name>`。
 2. **是否产生了可复用的新提示词 / 工作流？**
-   - → `python3 bin/personnel.py add-prompt <slug> --title "<标题>" --use-when "<何时用>"`，
-     正文从 stdin 或 `--body-file` 给。
+   - → 写 `prompts/<slug>.md`：`# 标题`、`> 何时用：…`、`> 添加：日期`、正文；
+     在 `prompts/README.md` 的索引里加一行 `- [\`<slug>.md\`](<slug>.md) — 何时用`。
 3. **是否知道了更准确的长期偏好 / 边界 / 工具入口，或发现旧内容过时？**
    - → 直接改 `core/*.md`；新事实带日期和 `[确认]` / `[观察]`。
 4. **如果有改动，收尾：**
 
-   ```bash
-   bash bin/install.sh --check     # 全局入口还通吗
-   python3 bin/personnel.py check  # manifest / skill / prompt 索引一致吗
-   git diff --stat
-   python3 bin/personnel.py log "本次更新的一句话" --kind skill   # 可选，记一行
-   git add -A && git commit -m "profile: ..."
-   ```
+   - 自查：`skills/manifest.json` 与 `skills/` 目录一一对应、frontmatter `name` 一致；
+     `prompts/` 的文件都在 `prompts/README.md` 里；全局入口仍指向本仓库。
+   - 在 `CHANGELOG.md` 末尾加一条（日期 + 一句话）。
+   - `git diff --stat` 看一眼，然后 `git add -A && git commit -m "profile: ..."`。
 
    本地 commit 即可；**不要 push**（push 要我先确认）。
-5. 新 skill 未在全局目录建立链接时，跑一次 `bash bin/install.sh`（`add-skill` 已自动做）。
+5. 新 skill 还没链接到 `~/.agents/skills`、`~/.claude/skills` 时补上符号链接
+   （做法见 `BOOTSTRAP.md`）。
 
 ## 什么值得写
 
@@ -49,7 +49,7 @@
 
 - 新事实带日期，例如 `2026-12-22：...`；标 `[确认]` / `[观察]` / `[默认]`。
 - 每条尽量一句话，能被下一个 agent 直接使用。
-- 改完在 `CHANGELOG.md` 记一条：`python3 bin/personnel.py log "..."`
+- 改完在 `CHANGELOG.md` 末尾加一条（日期 + 一句话）。
 - 只用手动 `git` 提交，不 force push；不覆盖别人未提交的改动。
 
 ## 何时做

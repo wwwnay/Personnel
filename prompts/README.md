@@ -10,16 +10,8 @@
 
 ## 新增提示词
 
-<!-- prompt-index:start -->
-<!-- prompt-index:end -->
-
-加新提示词：
-
-```bash
-python3 bin/personnel.py add-prompt <slug> --title "标题" --use-when "什么时候用" <<'EOF'
-正文……
-EOF
-```
+新建 `prompts/<slug>.md`（kebab-case）：开头 `# 标题`，接着 `> 何时用：…` 和 `> 添加：日期`，
+再写正文；然后在上面「什么时候用」表里加一行链接。
 
 只收可复用、不含隐私的提示词；一次性的就留在会话里。
 

@@ -52,4 +52,5 @@
 
 ---
 
-更新：只改这里就够了。`bash bin/install.sh --check` 可以确认全局入口还指向本仓库。
+更新：只改这里就够了。全局入口是否还指向本仓库，看 `~/.claude/CLAUDE.md`、`~/.dsh/AGENTS.md`、
+`~/.codex/AGENTS.md` 是否指向 `~/Personnel/AGENTS.md`。

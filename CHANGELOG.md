@@ -22,3 +22,7 @@
 ## 2026-12-22 15:32 · doc · Claude Code
 
 - 新增 core/mcp.md：常用公开 MCP 服务清单与安装命令（playwright / context7 / github / exa / sequential-thinking / filesystem / memory …）；AGENTS.md、core/tools.md、README 已引用
+
+## 2026-12-22 16:06 · maintenance · Claude Code
+
+- v0.4：删除 `bin/` 下全部脚本（bootstrap.sh / install.sh / install.py / personnel.py）。接入改为 agent 按 BOOTSTRAP.md 自己动手（克隆、建符号链接、写全局入口），回写维护改为直接改文件；README、AGENTS.md、core/*、prompts/*、skills/README.md、skills/personnel-profile 已同步改写。
