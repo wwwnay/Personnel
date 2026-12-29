@@ -4,7 +4,7 @@
 > 立即按本文件把这份个人 AI 档案接入当前设备，并开始遵守它。不用反问“要不要”。
 
 - 仓库：<https://github.com/wwwnay/Personnel>（公开，默认分支 `main`）
-- 里面有什么：`AGENTS.md`、`core/`（习惯、边界、沟通、工具、MCP）、`prompts/`、`skills/`（25 个精选 skill）
+- 里面有什么：`AGENTS.md`、`core/`（习惯、边界、沟通、工具、MCP）、`prompts/`、`skills/`（13 个精选 skill）
 - **仓库不带安装脚本**：接入由你（agent）自己动手——克隆 / 更新、建符号链接、写全局入口都照下面的步骤直接做。
 - 如果 GitHub 页面上看不到文件内容，把 `github.com/wwwnay/Personnel/blob/main/<path>`
   换成 `raw.githubusercontent.com/wwwnay/Personnel/main/<path>`。

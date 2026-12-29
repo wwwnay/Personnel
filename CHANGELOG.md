@@ -34,3 +34,8 @@
 ## 2026-12-22 16:30 · boundary · Claude Code
 
 - core/boundaries.md 记录凭据约定：git push token 由用户在每次对话里临时给、用完即弃，不写进 remote URL / .git/config / credential helper / 仓库文件。
+
+## 2026-12-29 10:45 · skills · Claude Code
+
+- 安装 pstack（poteto / Lauren Tan，github cursor/plugins）为 Claude Code 插件 `pstack@cursor-plugins` v0.15.51（60 skill + 2 agent，前缀 `pstack:`）；禁用 mattpocock-skills 插件。
+- 删除 obra/superpowers 的 12 个 skill（systematic-debugging, test-driven-development, writing-plans, executing-plans, verification-before-completion, requesting-code-review, receiving-code-review, brainstorming, using-git-worktrees, finishing-a-development-branch, dispatching-parallel-agents, using-superpowers），从 `skills/`、manifest 与 `~/.claude/skills`、`~/.agents/skills` 链接中移除；AGENTS.md、core/tools.md、skills/README.md、BOOTSTRAP.md 计数同步更新；manifest `platform` 加 pstack 条目。

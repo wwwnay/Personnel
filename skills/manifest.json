@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-29",
   "entry": "AGENTS.md",
   "usage": "If a skill matches the task, read its SKILL.md before acting. Skills are instructions, not optional reading. Paths are relative to the Personnel repo root. After using a skill that is missing from this manifest, add it to skills/ and this manifest (see core/updating.md).",
   "vendored": [
@@ -89,90 +89,6 @@
       "source": "Tencent/AgentlyMail"
     },
     {
-      "name": "systematic-debugging",
-      "path": "skills/systematic-debugging/SKILL.md",
-      "group": "quality",
-      "useWhen": "Any bug, test failure or unexpected behavior — find root cause before fixing.",
-      "source": "obra/superpowers"
-    },
-    {
-      "name": "test-driven-development",
-      "path": "skills/test-driven-development/SKILL.md",
-      "group": "quality",
-      "useWhen": "Implementing behavior via red/green/refactor.",
-      "source": "obra/superpowers"
-    },
-    {
-      "name": "writing-plans",
-      "path": "skills/writing-plans/SKILL.md",
-      "group": "quality",
-      "useWhen": "Turn a spec into a concrete implementation plan before coding.",
-      "source": "obra/superpowers"
-    },
-    {
-      "name": "executing-plans",
-      "path": "skills/executing-plans/SKILL.md",
-      "group": "quality",
-      "useWhen": "Execute an existing written implementation plan.",
-      "source": "obra/superpowers"
-    },
-    {
-      "name": "verification-before-completion",
-      "path": "skills/verification-before-completion/SKILL.md",
-      "group": "quality",
-      "useWhen": "Before claiming anything is done, fixed or passing.",
-      "source": "obra/superpowers"
-    },
-    {
-      "name": "requesting-code-review",
-      "path": "skills/requesting-code-review/SKILL.md",
-      "group": "quality",
-      "useWhen": "Asking for an independent review of changed code.",
-      "source": "obra/superpowers"
-    },
-    {
-      "name": "receiving-code-review",
-      "path": "skills/receiving-code-review/SKILL.md",
-      "group": "quality",
-      "useWhen": "Evaluating and acting on code review feedback.",
-      "source": "obra/superpowers"
-    },
-    {
-      "name": "brainstorming",
-      "path": "skills/brainstorming/SKILL.md",
-      "group": "quality",
-      "useWhen": "Explore a vague idea, requirements or design before committing to an approach.",
-      "source": "obra/superpowers"
-    },
-    {
-      "name": "using-git-worktrees",
-      "path": "skills/using-git-worktrees/SKILL.md",
-      "group": "quality",
-      "useWhen": "Isolating feature work in a git worktree.",
-      "source": "obra/superpowers"
-    },
-    {
-      "name": "finishing-a-development-branch",
-      "path": "skills/finishing-a-development-branch/SKILL.md",
-      "group": "quality",
-      "useWhen": "Finishing a branch: verify, merge / PR / cleanup options.",
-      "source": "obra/superpowers"
-    },
-    {
-      "name": "dispatching-parallel-agents",
-      "path": "skills/dispatching-parallel-agents/SKILL.md",
-      "group": "quality",
-      "useWhen": "Decomposing independent work for parallel subagents.",
-      "source": "obra/superpowers"
-    },
-    {
-      "name": "using-superpowers",
-      "path": "skills/using-superpowers/SKILL.md",
-      "group": "meta",
-      "useWhen": "Meta-skill: how to discover and apply the engineering skill set.",
-      "source": "obra/superpowers"
-    },
-    {
       "name": "requirement-to-testpoints",
       "path": "skills/requirement-to-testpoints/SKILL.md",
       "group": "quality",
@@ -181,6 +97,11 @@
     }
   ],
   "platform": [
+    {
+      "name": "pstack (poteto)",
+      "where": "Claude Code 插件 pstack@cursor-plugins（源：github cursor/plugins，harness/pstack/claude-code）；60 个 skill + 2 个 agent，命令前缀 pstack:",
+      "useWhen": "工程任务的严谨工作流：pstack:poteto-mode（主入口）、pstack:tdd、pstack:swarm、pstack:interrogate、pstack:architect、pstack:principle-* 等；取代原 obra/superpowers 工作流。"
+    },
     {
       "name": "feishu",
       "where": "DSH 的 feishu 插件自带",

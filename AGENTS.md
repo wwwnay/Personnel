@@ -58,8 +58,10 @@
 
 命中 skill 就先读对应的 `SKILL.md` 再动手，不要凭名字猜内容。先看 `skills/manifest.json`。
 常用：`docx` `xlsx` `pptx` `pdf` `doc-coauthoring` `find-skills` `skill-creator`
-`frontend-design` `webapp-testing` `agently-mail` `systematic-debugging`
-`test-driven-development` `verification-before-completion`。
+`frontend-design` `webapp-testing` `agently-mail`。
+工程工作流（2026-12-29 起取代 obra/superpowers）：Claude Code 里用 pstack 插件
+（`pstack@cursor-plugins`，前缀 `pstack:`）：主入口 `pstack:poteto-mode`，另按需
+`pstack:tdd` `pstack:swarm` `pstack:interrogate` `pstack:architect` `pstack:principle-*` 等。
 
 飞书 / Lark 操作：优先加载 DSH 自带的 `feishu` skill，并使用运行时给出的 lark-cli 绝对路径。
 DSH 自身的配置、插件、preset 问题：先加载 `dsh-doc` skill。

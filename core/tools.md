@@ -13,7 +13,7 @@
 | 文档 | `.docx` → `docx`，`.xlsx` → `xlsx`，`.pptx` → `pptx`，`.pdf` → `pdf`；正式长文可先看 `doc-coauthoring`。 |
 | 找 / 造 skill | 找 → `find-skills`；写 → `skill-creator`。 |
 | 前端 / 测试 | 做 UI 先看 `frontend-design`；验网页用 `webapp-testing`（Playwright）。 |
-| 调试 / 质量 | 有 bug 先 `systematic-debugging`；改代码用 `test-driven-development`；收尾用 `verification-before-completion`。 |
+| 调试 / 质量 | 2026-12-29 起用 pstack（Claude Code 插件 `pstack@cursor-plugins`）：主入口 `pstack:poteto-mode`；TDD → `pstack:tdd`；并行分派 → `pstack:swarm`；对抗 review → `pstack:interrogate`；收尾核验 → `pstack:principle-prove-it-works`。原 superpowers 那套（systematic-debugging / test-driven-development / verification-before-completion 等）已移除。 |
 | MCP 服务 | 常用公开 MCP（playwright / context7 / github / exa / sequential-thinking …）与安装命令见 `core/mcp.md`。 |
 
 ## 本机备注（换设备可能不同，勿照抄）

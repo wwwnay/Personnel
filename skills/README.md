@@ -31,11 +31,20 @@
 | [anthropics/skills](https://github.com/anthropics/skills) | docx, xlsx, pptx, pdf, doc-coauthoring, skill-creator, frontend-design, webapp-testing, mcp-builder |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | find-skills |
 | [Tencent/AgentlyMail](https://github.com/Tencent/AgentlyMail) | agently-mail |
-| [obra/superpowers](https://github.com/obra/superpowers) | systematic-debugging, test-driven-development, writing-plans, executing-plans, verification-before-completion, requesting-code-review, receiving-code-review, brainstorming, using-git-worktrees, finishing-a-development-branch, dispatching-parallel-agents, using-superpowers |
 | skillhub (`user_827d1ddb/requirement-to-testpoints`) | requirement-to-testpoints |
 | local | personnel-profile（让 agent 发现并加载本档案的入口 skill） |
 
 许可证文件在对应 skill 目录内。上游更新不自动同步；需要更新时手动覆盖目录并在 commit 里说明。
+
+## 工程工作流：pstack（不在本仓库，2026-12-29 起）
+
+原先来自 obra/superpowers 的 12 个 skill（systematic-debugging, test-driven-development,
+writing-plans, executing-plans, verification-before-completion, requesting-code-review,
+receiving-code-review, brainstorming, using-git-worktrees, finishing-a-development-branch,
+dispatching-parallel-agents, using-superpowers）已删除；工程工作流改用 poteto 的 pstack，
+以 Claude Code 插件方式安装（`pstack@cursor-plugins`，源 `github cursor/plugins` 的
+`harness/pstack/claude-code`），60 个 skill + 2 个 agent，命令前缀 `pstack:`，随插件更新。
+索引在 `manifest.json` 的 `platform`。mattpocock-skills 插件同日禁用。
 
 ## 选择说明
 
