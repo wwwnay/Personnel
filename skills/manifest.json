@@ -99,8 +99,8 @@
   "platform": [
     {
       "name": "pstack (poteto)",
-      "where": "Claude Code 插件 pstack@cursor-plugins（源：github cursor/plugins，harness/pstack/claude-code）；60 个 skill + 2 个 agent，命令前缀 pstack:",
-      "useWhen": "工程任务的严谨工作流：pstack:poteto-mode（主入口）、pstack:tdd、pstack:swarm、pstack:interrogate、pstack:architect、pstack:principle-* 等；取代原 obra/superpowers 工作流。"
+      "where": "Claude Code 插件 pstack@cursor-plugins（源：github cursor/plugins，harness/pstack/claude-code）；60 个 skill + 2 个 agent，命令前缀 pstack:。60 个 skill 同时符号链接到 ~/.agents/skills/<name>（并 ~/.agents/docs → 插件 docs），Pi / Codex / DSH 也能读",
+      "useWhen": "工程任务的严谨工作流：pstack:poteto-mode（主入口）、pstack:tdd、pstack:swarm、pstack:interrogate、pstack:architect、pstack:principle-* 等；取代原 obra/superpowers 工作流。 依赖 subagent 的玩法（poteto-mode 委派、swarm、arena、interrogate）只有 Claude Code 完整支持。"
     },
     {
       "name": "feishu",

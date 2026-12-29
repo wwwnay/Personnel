@@ -51,6 +51,15 @@ fi
 4. **Skills 链接**：对 `~/Personnel/skills/` 下每个含 `SKILL.md` 的目录 `<name>`，
    在 `~/.agents/skills/<name>` 和 `~/.claude/skills/<name>` 各建一个指向
    `~/Personnel/skills/<name>` 的符号链接（目录不存在就先建目录）。
+5. **pstack 工程工作流（跨 agent，2026-12-29 起）**：
+   - Claude Code 用插件装：`claude plugin marketplace add cursor/plugins`，
+     然后 `claude plugin install pstack@cursor-plugins`（60 个 skill，前缀 `pstack:`）。
+   - 让 Pi / Codex / DSH 等读 `~/.agents/skills` 的 agent 也能用：把
+     `~/.claude/plugins/cache/cursor-plugins/pstack/*/skills/*` 逐个符号链接到
+     `~/.agents/skills/<name>`，并把插件的 `docs` 目录链接到 `~/.agents/docs`
+     （skill 文本里的 `../../docs/...` 相对引用靠它解析）。
+   - 注意：pstack 里依赖 subagent 的玩法（`poteto-mode` 委派、`swarm`、`arena`、`interrogate`）
+     只有 Claude Code 完整支持；Pi 没有 subagent，其他 agent 只能用到纯文本型 skill。
 
 ### 3. 验证
 
@@ -59,6 +68,7 @@ fi
   「档案里的授权边界文件是哪个」——能答出 `core/boundaries.md` 才算加载成功
   （`claude -p "…"` 也能测；不要只看文件在不在）；
 - `~/.agents/skills/` 和 `~/.claude/skills/` 里每个仓库 skill 都有链接；
+  `~/.agents/skills/` 里另有 pstack 的 60 个 skill 链接，`~/.agents/docs` 存在；
 - 然后读 `~/Personnel/AGENTS.md`，接着至少读：
   - `core/boundaries.md`（最重要：什么不用问、什么先确认）
   - `core/working-style.md`

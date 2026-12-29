@@ -7,7 +7,7 @@
 | DSH | 桌面版 DeepSeek Harness；配置 `~/.dsh`；profile 在 `~/.dsh/profiles/<name>`。改插件 / preset / 设置前加载 `dsh-doc` skill。 |
 | Claude Code | 全局指令 `~/.claude/CLAUDE.md`；用户 skills `~/.claude/skills`；设置在 `~/.claude/settings.json`。 |
 | Codex CLI | 全局指令 `~/.codex/AGENTS.override.md`（优先于 `AGENTS.md`）；共享 skills `~/.agents/skills`。 |
-| 共享 skills | `~/.agents/skills` 是 DSH 等共享的通用目录；本仓库 `skills/` 是长期来源。 |
+| 共享 skills | `~/.agents/skills` 是 DSH 等共享的通用目录；本仓库 `skills/` 是长期来源。2026-12-29 起 pstack 的 60 个 skill 也符号链接在这里（另 `~/.agents/docs` → 插件 docs），Pi / Codex / DSH 可读。 |
 | 飞书 / Lark | 任何飞书任务先加载 `feishu` skill（DSH 自带）；用 `lark-cli`，不装第二个、不 `lark-cli update`、不打印 token。 |
 | 邮件 | 先加载 `agently-mail` skill，再用 `agently-cli`。 |
 | 文档 | `.docx` → `docx`，`.xlsx` → `xlsx`，`.pptx` → `pptx`，`.pdf` → `pdf`；正式长文可先看 `doc-coauthoring`。 |

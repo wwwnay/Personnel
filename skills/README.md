@@ -44,6 +44,8 @@ receiving-code-review, brainstorming, using-git-worktrees, finishing-a-developme
 dispatching-parallel-agents, using-superpowers）已删除；工程工作流改用 poteto 的 pstack，
 以 Claude Code 插件方式安装（`pstack@cursor-plugins`，源 `github cursor/plugins` 的
 `harness/pstack/claude-code`），60 个 skill + 2 个 agent，命令前缀 `pstack:`，随插件更新。
+同日把 60 个 skill 符号链接到 `~/.agents/skills/`（`~/.agents/docs` → 插件 `docs`），
+Pi / Codex / DSH 等读该目录的 agent 也能用；依赖 subagent 的流程仅 Claude Code 完整支持。
 索引在 `manifest.json` 的 `platform`。mattpocock-skills 插件同日禁用。
 
 ## 选择说明

@@ -43,3 +43,8 @@
 ## 2026-12-29 11:10 · docs · Claude Code
 
 - README 新增「资源总览（2026-12-29）」：core/ 7 个文件、prompts/ 3 个、skills/ 13 个（作用 / 分组 / 来源）、平台能力与插件（pstack、claude-bughunter、DSH feishu / dsh-doc / office、inspire-platform）；版本号 v0.4 → v0.5。
+
+## 2026-12-29 11:40 · skills · Claude Code
+
+- pstack 的 60 个 skill 符号链接进 `~/.agents/skills/`（另 `~/.agents/docs` → 插件 `docs`），Pi / Codex / DSH 等也能用；依赖 subagent 的流程（poteto-mode 委派 / swarm / arena / interrogate）仅 Claude Code 完整支持。
+- BOOTSTRAP.md 加第 5 步（新机如何装 pstack 并建这些链接）；README、core/tools.md、skills/README.md、skills/manifest.json 同步。
