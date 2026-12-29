@@ -39,3 +39,7 @@
 
 - 安装 pstack（poteto / Lauren Tan，github cursor/plugins）为 Claude Code 插件 `pstack@cursor-plugins` v0.15.51（60 skill + 2 agent，前缀 `pstack:`）；禁用 mattpocock-skills 插件。
 - 删除 obra/superpowers 的 12 个 skill（systematic-debugging, test-driven-development, writing-plans, executing-plans, verification-before-completion, requesting-code-review, receiving-code-review, brainstorming, using-git-worktrees, finishing-a-development-branch, dispatching-parallel-agents, using-superpowers），从 `skills/`、manifest 与 `~/.claude/skills`、`~/.agents/skills` 链接中移除；AGENTS.md、core/tools.md、skills/README.md、BOOTSTRAP.md 计数同步更新；manifest `platform` 加 pstack 条目。
+
+## 2026-12-29 11:10 · docs · Claude Code
+
+- README 新增「资源总览（2026-12-29）」：core/ 7 个文件、prompts/ 3 个、skills/ 13 个（作用 / 分组 / 来源）、平台能力与插件（pstack、claude-bughunter、DSH feishu / dsh-doc / office、inspire-platform）；版本号 v0.4 → v0.5。

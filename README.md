@@ -6,7 +6,7 @@
 > 不要只做总结。有 shell 就自己克隆、建链接、写全局入口（步骤在 BOOTSTRAP.md 里）；
 > 没有 shell 就直接读 `AGENTS.md`、`core/` 和 `skills/manifest.json`。
 
-**版本**：v0.4（2026-12-22：去掉安装脚本，接入由 agent 直接做）
+**版本**：v0.5（2026-12-29：加「资源总览」；工程工作流改用 pstack）
 **入口**：[AGENTS.md](AGENTS.md) · Claude Code 读 [CLAUDE.md](CLAUDE.md)（同一份内容）
 
 ## 它解决什么
@@ -53,6 +53,65 @@ Personnel/
 │   ├── manifest.json
 │   └── README.md
 ```
+
+## 资源总览（2026-12-29）
+
+### 长期档案 · `core/`（7 个）
+
+| 文件 | 作用 |
+|---|---|
+| [boundaries.md](core/boundaries.md) | 授权边界：哪些直接做、哪些必须先确认（最重要） |
+| [working-style.md](core/working-style.md) | 工作习惯与偏好，每条标「已确认 / 观察 / 默认」 |
+| [communication.md](core/communication.md) | 回复语言、格式、汇报方式 |
+| [profile.md](core/profile.md) | 背景与稳定的环境事实 |
+| [tools.md](core/tools.md) | 常用工具与入口（DSH / Claude Code / Codex / 飞书 / 邮件 …） |
+| [mcp.md](core/mcp.md) | 常用公开 MCP 服务（playwright、context7、github、exa …）与安装命令 |
+| [updating.md](core/updating.md) | 回写协议：任务收尾怎么更新这份档案 |
+
+### 提示词 · `prompts/`（3 个）
+
+| 文件 | 作用 |
+|---|---|
+| [bootstrap.md](prompts/bootstrap.md) | 新 agent / 新设备开场：让它先读档案 |
+| [boundaries.md](prompts/boundaries.md) | 给单个会话贴的授权边界（可直接粘贴） |
+| [handoff.md](prompts/handoff.md) | 会话收尾：让它把新习惯写回档案 |
+
+### 随仓库分发的 skill · `skills/`（13 个）
+
+索引在 [skills/manifest.json](skills/manifest.json)。命中就完整读 `skills/<name>/SKILL.md` 再动手。
+
+| skill | 作用（何时用） | 分组 | 来源 |
+|---|---|---|---|
+| `personnel-profile` | 新会话入口：发现并加载本档案；判断某个动作要不要先确认 | profile | local |
+| `docx` | 创建 / 读取 / 编辑 / 转换 Word `.docx` | docs | anthropics/skills |
+| `xlsx` | 表格 `.xlsx` / `.xlsm` / `.csv` / `.tsv` | docs | anthropics/skills |
+| `pptx` | PowerPoint `.pptx` 幻灯片 | docs | anthropics/skills |
+| `pdf` | 读取 / 提取 / 合并 / 拆分 / 填写 / 生成 PDF | docs | anthropics/skills |
+| `doc-coauthoring` | 合写提案、规格、决策文档等结构化长文 | docs | anthropics/skills |
+| `find-skills` | 回答「有没有能做 X 的 skill / 怎么做到 X」 | meta | vercel-labs/skills |
+| `skill-creator` | 新建 / 修改 / 评测 / 优化 skill | meta | anthropics/skills |
+| `mcp-builder` | 设计和实现 MCP server（Python FastMCP 或 TypeScript） | meta | anthropics/skills |
+| `frontend-design` | 做页面 / 组件 / 仪表盘等前端界面 | design | anthropics/skills |
+| `webapp-testing` | 用 Playwright 驱动 / 验证本地 web app（截图、日志） | design | anthropics/skills |
+| `agently-mail` | 通过 agently-cli 收发 / 搜索 / 读邮件、管附件 | automation | Tencent/AgentlyMail |
+| `requirement-to-testpoints` | 从需求文档（PRD / 设计文档 / 用户故事）提取测试要点、用例、覆盖分析 | quality | skillhub (`user_827d1ddb`) |
+
+### 平台能力 / 插件（不在仓库里，随环境提供）
+
+| 资源 | 在哪 | 作用 |
+|---|---|---|
+| **pstack**（poteto / Lauren Tan，60 skill + 2 agent） | Claude Code 插件 `pstack@cursor-plugins`（源 github `cursor/plugins` 的 `harness/pstack/claude-code`），命令前缀 `pstack:` | 工程工作流。主入口 `pstack:poteto-mode`（读请求 → 选 playbook → 调其他 skill）。常用：`pstack:architect` 先设计类型/签名再写码、`pstack:tdd`、`pstack:swarm` 并行 fan-out、`pstack:arena` 多方案对撞、`pstack:interrogate` 对抗式多模型 review、`pstack:figure-it-out` 大型/无先例任务的审计式 playbook、`pstack:blast-radius` 改动影响面、`pstack:no-comments` `pstack:no-prose` `pstack:unslop` 去废话、`pstack:technical-writing`、`pstack:benchmark-checklist`、`pstack:show-me-your-work` 决策日志、`pstack:create-verification-skill` `pstack:maintain-verification-skill` 项目级验证 skill、`pstack:statechart` TLA+/Lean 检查、`pstack:recall` `pstack:ketchup` 回顾上下文、`pstack:how` `pstack:why` `pstack:teach` 讲解，以及 24 个 `pstack:principle-*` 原则（如 `principle-fix-root-causes`、`principle-prove-it-works`、`principle-type-system-discipline`）。`pstack:setup-pstack` 配置模型档位到 `~/.claude/rules/pstack-models.md` |
+| **claude-bughunter**（85 skill + 16 命令） | Claude Code 插件 `claude-bughunter@elementalsouls`（源 github `elementalsouls/Claude-BugHunter`） | 漏洞赏金 / 外部红队：`hunt-*` 各类漏洞与框架打法、`recon` / `scope` / `validate` / `report`、企业身份与 VPN 攻击链等 |
+| `feishu` | DSH 的 feishu 插件自带 | 飞书 / Lark 操作（用运行时给的 `lark-cli` 绝对路径） |
+| `dsh-doc` | DSH 内置 | DSH 自身配置 / 插件 / preset / 工具 / 技能问题 |
+| `office` | DSH 内置 | 通用 Office 文档创建 / 编辑 / 渲染 / 转换（Word、PPT、Excel、PDF） |
+| 项目专用 skill | `~/.claude/skills/inspire-platform` → `D:/skill/inspire-platform` | 光语启智 / QZ Cloud 平台手册（不在本仓库） |
+
+**2026-12-29 变更**：pstack 取代原 obra/superpowers 的 12 个 skill（brainstorming、writing-plans、
+executing-plans、systematic-debugging、test-driven-development、verification-before-completion、
+requesting-code-review、receiving-code-review、dispatching-parallel-agents、using-git-worktrees、
+finishing-a-development-branch、using-superpowers）——它们已从仓库、manifest 与 `~/.claude/skills`、
+`~/.agents/skills` 链接中移除；mattpocock-skills 插件同日禁用。详见 [skills/README.md](skills/README.md)。
 
 ## 30 秒接入
 
