@@ -59,3 +59,10 @@
 
 - 安装 rtk（Rust Token Killer）v1.4.0 到 `~/.local/bin/rtk`；接入 OMP（`~/.omp/agent/extensions/rtk.ts`）与 Claude Code（`--hook-only`，`~/.claude/settings.json` PreToolUse hook）。
 - `core/tools.md` 新增「省 token：rtk」小节：安装、各 agent 接入方式、符号链接入口的注意事项、常用命令；本机备注记录备份位置与未接 Codex 的原因。
+
+## 2027-01-02 · tools / mcp · omp
+
+- 安装 `gh` 2.108.0 到 `~/.local/bin/gh`，OAuth 登录 wwwnay 并 `gh auth setup-git`（git push 不再需要粘贴 token）。
+- 安装官方本地 GitHub MCP server v2.4.2 到 `~/.local/bin/github-mcp-server`；写 `~/.local/bin/github-mcp-launch`（`gh auth token` 注入）。
+- OMP：`~/.omp/agent/mcp.json` 加 `github`（stdio，48 tools）；Claude Code：user scope 加 `github`（stdio，移除连接失败的 remote 条目）。
+- `core/boundaries.md` 更新 GitHub 认证约定（不再让用户粘 token，改 gh OAuth + credential helper）；`core/mcp.md` 新增 GitHub MCP 小节；`core/tools.md` 加 GitHub 行；备份在 `~/.personnel-backups/20270102-001934/`。

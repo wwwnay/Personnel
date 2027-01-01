@@ -14,6 +14,7 @@
 | 找 / 造 skill | 找 → `find-skills`；写 → `skill-creator`。 |
 | 前端 / 测试 | 做 UI 先看 `frontend-design`；验网页用 `webapp-testing`（Playwright）。 |
 | 省 token（命令输出压缩） | `rtk`（Rust Token Killer，`rtk-ai/rtk`）：把 100+ 命令（git / 测试 / 构建 / ls / grep / docker / kubectl…）输出在进上下文前压缩，跨 agent 通用。先 `rtk gain` 看节省；`rtk init -g --agent <agent>` 接入 hook。见下方「省 token」小节。 |
+| GitHub / GitHub MCP | `gh` CLI（2.108.0，已登录 wwwnay；`gh auth status`，token 自动刷新）＋ `gh auth setup-git`（git HTTPS 凭据 helper，push 不再要 token）。GitHub MCP 用本地 `github-mcp-server` v2.4.2：OMP 配在 `~/.omp/agent/mcp.json`（`!gh auth token`），Claude Code 用 `~/.local/bin/github-mcp-launch`。**不要再向我要 token**；没登录就 `gh auth login` 走浏览器。详见 `core/mcp.md`。 |
 | 调试 / 质量 | 2026-12-29 起用 pstack（Claude Code 插件 `pstack@cursor-plugins`）：主入口 `pstack:poteto-mode`；TDD → `pstack:tdd`；并行分派 → `pstack:swarm`；对抗 review → `pstack:interrogate`；收尾核验 → `pstack:principle-prove-it-works`。原 superpowers 那套（systematic-debugging / test-driven-development / verification-before-completion 等）已移除。 |
 | MCP 服务 | 常用公开 MCP（playwright / context7 / github / exa / sequential-thinking …）与安装命令见 `core/mcp.md`。 |
 

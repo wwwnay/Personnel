@@ -26,10 +26,12 @@
 - 全局安装 CLI、修改 PATH、启动常驻服务或定时任务。
 - 上传我的文件 / 私人信息到外部服务。
 - 处理凭证：读取、填写、复制、写进配置文件（能避免就避免，绝不打印）。
-- git 推送 token：我在**每次对话里给一次**、用完即弃——不写进 remote URL、`.git/config`、
-  credential helper / 系统凭据管理器或仓库文件。当次用带 token 的 URL 直接 push
-  （`git push https://<token>@github.com/wwwnay/Personnel.git main`），推完确认
-  `git remote -v` 仍是不带 token 的 URL；下次要 push 时就向我要新的 token。
+- GitHub 认证（2027-01-02 起，取代旧的「每次对话给一次 token」约定）：**不要让我再粘贴
+  token**。用已登录的 `gh` CLI 做持久认证：git HTTPS 走 `gh auth setup-git` 配置的
+  credential helper（`gh auth git-credential`），MCP 用 `gh auth token` 动态注入；
+  token 由 gh 自动刷新（可能在 `~/.config/gh/hosts.yml` 或系统凭据库）。未登录时运行
+  `gh auth login` 让我在浏览器授权，而不是向我要 PAT。token 仍不得写进仓库、remote URL、
+  日志、回复或命令；`git remote -v` 必须保持不带 token。
 
 ## C · 永远不做
 
