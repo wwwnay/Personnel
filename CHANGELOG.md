@@ -54,3 +54,8 @@
 - 新增 vendored skill `design-md`：内置 VoltAgent/awesome-design-md 的 134 个 DESIGN.md（同步上游 990a5dc），带 `INDEX.md` 与 `UPSTREAM.md`。
 - 新偏好（core/working-style.md）：设计 / 前端任务先问风格，给 3–5 个最匹配当前环境的候选（含推荐）供选择，选定后再实现。
 - manifest、AGENTS.md、README、BOOTSTRAP.md、skills/README.md 同步；skill 链接到 `~/.agents/skills/design-md` 与 `~/.claude/skills/design-md`。
+
+## 2027-01-01 · tools · omp
+
+- 安装 rtk（Rust Token Killer）v1.4.0 到 `~/.local/bin/rtk`；接入 OMP（`~/.omp/agent/extensions/rtk.ts`）与 Claude Code（`--hook-only`，`~/.claude/settings.json` PreToolUse hook）。
+- `core/tools.md` 新增「省 token：rtk」小节：安装、各 agent 接入方式、符号链接入口的注意事项、常用命令；本机备注记录备份位置与未接 Codex 的原因。
