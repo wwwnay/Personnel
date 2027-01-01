@@ -58,7 +58,8 @@
 
 命中 skill 就先读对应的 `SKILL.md` 再动手，不要凭名字猜内容。先看 `skills/manifest.json`。
 常用：`docx` `xlsx` `pptx` `pdf` `doc-coauthoring` `find-skills` `skill-creator`
-`frontend-design` `webapp-testing` `agently-mail`。
+`design-md` `frontend-design` `webapp-testing` `agently-mail`。
+设计 / 前端任务先加载 `design-md`：先问我风格（给 3–5 个最匹配当前环境的候选），选定后再做。
 工程工作流（2026-12-29 起取代 obra/superpowers）：Claude Code 里用 pstack 插件
 （`pstack@cursor-plugins`，前缀 `pstack:`）：主入口 `pstack:poteto-mode`，另按需
 `pstack:tdd` `pstack:swarm` `pstack:interrogate` `pstack:architect` `pstack:principle-*` 等。

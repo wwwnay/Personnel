@@ -76,7 +76,7 @@ Personnel/
 | [boundaries.md](prompts/boundaries.md) | 给单个会话贴的授权边界（可直接粘贴） |
 | [handoff.md](prompts/handoff.md) | 会话收尾：让它把新习惯写回档案 |
 
-### 随仓库分发的 skill · `skills/`（13 个）
+### 随仓库分发的 skill · `skills/`（14 个）
 
 索引在 [skills/manifest.json](skills/manifest.json)。命中就完整读 `skills/<name>/SKILL.md` 再动手。
 
@@ -91,6 +91,7 @@ Personnel/
 | `find-skills` | 回答「有没有能做 X 的 skill / 怎么做到 X」 | meta | vercel-labs/skills |
 | `skill-creator` | 新建 / 修改 / 评测 / 优化 skill | meta | anthropics/skills |
 | `mcp-builder` | 设计和实现 MCP server（Python FastMCP 或 TypeScript） | meta | anthropics/skills |
+| `design-md` | 设计 / 前端任务先问风格并给 3–5 个候选；内置 134 个 DESIGN.md（awesome-design-md） | design | VoltAgent/awesome-design-md |
 | `frontend-design` | 做页面 / 组件 / 仪表盘等前端界面 | design | anthropics/skills |
 | `webapp-testing` | 用 Playwright 驱动 / 验证本地 web app（截图、日志） | design | anthropics/skills |
 | `agently-mail` | 通过 agently-cli 收发 / 搜索 / 读邮件、管附件 | automation | Tencent/AgentlyMail |

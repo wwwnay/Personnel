@@ -31,10 +31,17 @@
 | [anthropics/skills](https://github.com/anthropics/skills) | docx, xlsx, pptx, pdf, doc-coauthoring, skill-creator, frontend-design, webapp-testing, mcp-builder |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | find-skills |
 | [Tencent/AgentlyMail](https://github.com/Tencent/AgentlyMail) | agently-mail |
+| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | design-md（134 个 DESIGN.md，2027-01-01 同步） |
 | skillhub (`user_827d1ddb/requirement-to-testpoints`) | requirement-to-testpoints |
 | local | personnel-profile（让 agent 发现并加载本档案的入口 skill） |
 
 许可证文件在对应 skill 目录内。上游更新不自动同步；需要更新时手动覆盖目录并在 commit 里说明。
+
+## 设计风格：design-md（2027-01-01 起）
+
+涉及设计 / 前端界面时先加载 `design-md`：先问用户风格，从内置 134 个 DESIGN.md
+（VoltAgent/awesome-design-md）里挑 3–5 个最匹配当前环境的候选让用户选，选定后按对应
+DESIGN.md 实现。索引 `skills/design-md/INDEX.md`，上游版本见 `skills/design-md/UPSTREAM.md`。
 
 ## 工程工作流：pstack（不在本仓库，2026-12-29 起）
 

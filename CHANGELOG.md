@@ -48,3 +48,9 @@
 
 - pstack 的 60 个 skill 符号链接进 `~/.agents/skills/`（另 `~/.agents/docs` → 插件 `docs`），Pi / Codex / DSH 等也能用；依赖 subagent 的流程（poteto-mode 委派 / swarm / arena / interrogate）仅 Claude Code 完整支持。
 - BOOTSTRAP.md 加第 5 步（新机如何装 pstack 并建这些链接）；README、core/tools.md、skills/README.md、skills/manifest.json 同步。
+
+## 2027-01-01 · skills / design · DeepSeek Harness
+
+- 新增 vendored skill `design-md`：内置 VoltAgent/awesome-design-md 的 134 个 DESIGN.md（同步上游 990a5dc），带 `INDEX.md` 与 `UPSTREAM.md`。
+- 新偏好（core/working-style.md）：设计 / 前端任务先问风格，给 3–5 个最匹配当前环境的候选（含推荐）供选择，选定后再实现。
+- manifest、AGENTS.md、README、BOOTSTRAP.md、skills/README.md 同步；skill 链接到 `~/.agents/skills/design-md` 与 `~/.claude/skills/design-md`。

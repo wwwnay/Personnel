@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2027-01-01",
   "entry": "AGENTS.md",
   "usage": "If a skill matches the task, read its SKILL.md before acting. Skills are instructions, not optional reading. Paths are relative to the Personnel repo root. After using a skill that is missing from this manifest, add it to skills/ and this manifest (see core/updating.md).",
   "vendored": [
@@ -94,6 +94,13 @@
       "group": "quality",
       "useWhen": "从需求文档（PRD/设计文档/用户故事）提取结构化测试要点、测试用例、测试清单或测试覆盖分析时",
       "source": "skillhub (user_827d1ddb/requirement-to-testpoints)"
+    },
+    {
+      "name": "design-md",
+      "path": "skills/design-md/SKILL.md",
+      "group": "design",
+      "useWhen": "设计 / 前端 UI 任务开工前：先问我要什么风格，从内置 134 个 DESIGN.md 里挑 3–5 个最适合当前环境的候选（含推荐）让我选，再按选定风格实现；内置 VoltAgent/awesome-design-md 合集",
+      "source": "VoltAgent/awesome-design-md"
     }
   ],
   "platform": [

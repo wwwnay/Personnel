@@ -9,6 +9,9 @@
 - **[已确认]** 2026-12-22：读过并使用这份档案的 agent 要及时回写——新用到的 skill、
   新提示词、新的稳定偏好与边界，在任务收尾更新档案（不提醒也要做）；规则见
   `core/updating.md`。
+- **[已确认]** 2027-01-01：涉及设计 / 前端界面时，先问我想要什么风格，从 `design-md`
+  skill 的内置合集（VoltAgent/awesome-design-md，134 个 DESIGN.md）里挑 3–5 个最适合
+  当时环境的候选（标注推荐 + 理由）让我选；我选定后再动手实现。
 - **[观察]** 常用三个 agent：DeepSeek Harness（DSH，桌面版）、Claude Code、Codex CLI；
   也用过 Ruflo / claude-flow 做多 agent 协作。
 - **[观察]** 关注方向：UI 自动化测试 agent、DSH 插件与评测、Web 前端、飞书对话整理、
